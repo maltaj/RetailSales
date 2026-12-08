@@ -39,6 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Search }) {
       </section>
 
       <div className="content">
+        <p className="sample">Prices are made up for now. Store names are real.</p>
         {browsing ? (
           <>
             <h2>Best real deals this week</h2>

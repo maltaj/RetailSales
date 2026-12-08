@@ -13,6 +13,7 @@ export default async function Leaflets() {
   const today = new Date();
   return (
     <div className="content">
+      <p className="sample">Prices are made up for now. Store names are real.</p>
       <h2>This week&rsquo;s leaflets and in-store specials</h2>
       <p className="sub">Specials from printed and online leaflets, with the dates they run.</p>
       <div className="grid">

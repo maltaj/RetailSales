@@ -29,9 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </div>
         </header>
-        <div className="sample">Early version with made-up sample prices. Store names are real, prices and dates are not.</div>
         <main>{children}</main>
-        <footer>Cape Deals is a working name.</footer>
+        <footer>Cape Deals is a working name. Prices shown are made-up samples; store names are real.</footer>
       </body>
     </html>
   );

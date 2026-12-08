@@ -50,7 +50,14 @@ export default async function ProductPage({ params }: { params: Params }) {
             {product.offers.length} Cape Town stores, {sizes} pack size{sizes > 1 ? "s" : ""}.{" "}
             {each ? "Same model matched across stores." : `Compared per ${per} so a big pack and a small one can be compared fairly.`}
           </p>
-          <DealBadge offer={deal} /> <span className="meta">best saving is at {deal.retailer}</span>
+          {deal === best ? (
+            <DealBadge offer={best} />
+          ) : (
+            <p className="saving-note">
+              Cheapest {each ? "" : `per ${per} `}is {best.retailer}. Biggest drop from its usual price:{" "}
+              <b>{deal.retailer}, {Math.round(scoreDeal(deal).saving * 100)}% off</b>.
+            </p>
+          )}
         </div>
         <div className="shelf" aria-label="Best price">
           <small>Best buy{each ? "" : ` per ${per}`}: {best.retailer}</small>
