@@ -6,10 +6,18 @@ export const metadata: Metadata = { title: "My alerts", robots: { index: false }
 
 export default async function Alerts() {
   return (
-    <div className="content">
-      <h2>My alerts</h2>
-      <p className="sub">Saved on this phone only, until WhatsApp sign-up is built.</p>
-      <AlertList products={await getProducts()} />
-    </div>
+    <>
+      <section className="hero">
+        <div className="wrap">
+          <h1>My alerts</h1>
+          <p className="lede">Saved on this phone only, until WhatsApp sign-up is built.</p>
+        </div>
+      </section>
+      <section className="sheet">
+        <div className="wrap">
+          <AlertList products={await getProducts()} />
+        </div>
+      </section>
+    </>
   );
 }

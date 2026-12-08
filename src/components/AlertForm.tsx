@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { rand } from "@/lib/deals";
 import { loadAlerts, saveAlerts } from "./alerts";
+import { BellIcon } from "./icons";
 
 export function AlertForm({ productId, productName, suggested }: { productId: string; productName: string; suggested: number }) {
   const [target, setTarget] = useState(String(suggested));
@@ -36,11 +37,19 @@ export function AlertForm({ productId, productName, suggested }: { productId: st
 
   return (
     <form className="alert" onSubmit={submit}>
-      <label htmlFor="tp">Alert me below (R)</label>
-      <input className="f" id="tp" type="number" inputMode="decimal" step="0.01" min="1" value={target} onChange={(e) => setTarget(e.target.value)} />
-      <label htmlFor="ph">WhatsApp number</label>
-      <input className="f" id="ph" type="tel" inputMode="tel" placeholder="082 123 4567" value={phone} onChange={(e) => setPhone(e.target.value)} />
-      <button className="btn">{existing ? "Update alert" : "Set WhatsApp alert"}</button>
+      <div className="two-f">
+        <div>
+          <label htmlFor="tp">Below (R)</label>
+          <input className="f" id="tp" type="number" inputMode="decimal" step="0.01" min="1" value={target} onChange={(e) => setTarget(e.target.value)} />
+        </div>
+        <div>
+          <label htmlFor="ph">WhatsApp number</label>
+          <input className="f" id="ph" type="tel" inputMode="tel" placeholder="082 123 4567" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        </div>
+      </div>
+      <button className="btn wide">
+        <BellIcon /> {existing ? "Update my alert" : "Tell me on WhatsApp when it drops"}
+      </button>
       {message && <div className={message.ok ? "ok" : "err"} role="status">{message.text}</div>}
     </form>
   );

@@ -1,32 +1,26 @@
 import { rand } from "@/lib/deals";
 
-/** Simple line chart drawn on the server, so it needs no JavaScript in the browser. */
+/** Line of the lowest price over time against a dashed "usual price" line. Drawn on the server. */
 export function PriceChart({ points, usual, unitLabel }: { points: number[]; usual: number; unitLabel: string }) {
-  const W = 600, H = 220, pad = 10;
-  const min = Math.min(...points) * 0.95, max = Math.max(...points, usual) * 1.03;
-  const x = (i: number) => pad + (i * (W - 2 * pad)) / (points.length - 1);
-  const y = (v: number) => pad + ((max - v) / (max - min)) * (H - 2 * pad);
-  const line = points.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const W = 350, H = 120, top = 14, bottom = 16;
   const now = points[points.length - 1];
+  const min = Math.min(...points) * 0.97, max = Math.max(...points, usual) * 1.02;
+  const x = (i: number) => (i * W) / (points.length - 1);
+  const y = (v: number) => top + ((max - v) / (max - min)) * (H - top - bottom);
+  const line = points.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const lowest = now <= Math.min(...points.slice(0, -1));
   return (
     <figure className="chart">
-      <figcaption>
-        <span>
-          <i className="key now" /> Now {rand(now)}/{unitLabel}
-        </span>
-        <span>
-          <i className="key usual" /> Usual {rand(usual)}/{unitLabel}
-        </span>
-      </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Price history: now ${rand(now)}, usually ${rand(usual)}`}>
-        <path d={`${line}L${x(points.length - 1)},${H}L${pad},${H}Z`} fill="#ffd21f" opacity=".28" />
-        <line x1={pad} x2={W - pad} y1={y(usual)} y2={y(usual)} stroke="currentColor" strokeDasharray="6 6" opacity=".45" vectorEffect="non-scaling-stroke" />
-        <path d={line} fill="none" stroke="#1b4fa8" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img"
+        aria-label={`Lowest price per ${unitLabel}: usually ${rand(usual)}, now ${rand(now)}`}>
+        <line x1="0" x2={W} y1={y(usual)} y2={y(usual)} stroke="#D5DEE4" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+        <polyline points={line} fill="none" stroke="#0D2B3E" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="axis">
-        <span>6 months ago</span>
-        <span>This week</span>
+      <div className="legend">
+        <span>6 months ago · dashed line: usual {rand(usual)}/{unitLabel}</span>
+        <span style={{ color: "#0B7A6F", fontWeight: 700 }}>now {rand(now)}</span>
       </div>
+      {lowest && <p className="sub" style={{ marginTop: 6 }}>Lowest price in 6 months.</p>}
     </figure>
   );
 }

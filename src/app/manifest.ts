@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Compare Cape Town specials in one search.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f6f7fb",
-    theme_color: "#0a2f6b",
+    background_color: "#F2F5F7",
+    theme_color: "#F2F5F7",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }
